@@ -1,0 +1,18 @@
+In C:\Development\AI\HRU\ You can perform temporary work, checkout repo's, keep a journal for session resume, etc.
+
+C:\Development\Projects\MCU\Sensors\Coordinator\ is the coordinator source.
+
+C:\Development\Projects\MCU\Sensors\HruEcoCoordinator is the location of the combined coordinator (CC).
+
+https://github.com/arjenhiemstra/ithowifi/tree/master is the Itho Wifi repository.
+
+Goal: Copy the current coordinator code and enable the coordinator, to directly, via addiotional SPI or I2C line (whatever Itho HRU ECO 350 uses), control the fan speed of the heat exchanger.
+Fan speed is controlled usuallly by buying an itho wifi device, flashing the itho wifi firmware from repo, configuring a virtual remote, and then sending low, medium and high speed through the wifi itho module, through the virtual remote (via the web ui api). This is used in the coordinator.
+
+I want to remove the extra Itho Wifi module, so the coordinator can be directly connected to the heat exchanger via i2c, and still perform coordination function for ventilation. Also I'll be moving the coordinator from an ESP32 (whatever is currently used) to an ESP32S3-ETH with PoE support.
+
+The sensor (C:\Development\Projects\MCU\Sensors\Sensor) repository already has a branch or changes which move it from an wifi/usb ("normal" ESP32) power based to ethernet/poe power (S3-ETH-POE) based combo (C:\Development\Projects\MCU\Sensors\Sensor_POE_S3).
+
+On the combined coordinator, copy the coordinator source, and make minimal changes to replace the web API call with a local I2C command (I think I2C is used). Check if pinnin is adequate to use additional I2C and report if not. Also from https://github.com/arjenhiemstra/ithowifi/tree/master check if it already exposes this functionality as a library, if not, prepare a library that does the absolute minimum required just for Itho HRU 350 ECO heat exchanger, and use that library in the combined coordinator.
+
+If anything is unclear, clarify before proceeding.

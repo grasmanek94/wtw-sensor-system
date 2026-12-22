@@ -1,0 +1,160 @@
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+
+#include "IthoHru350.h"
+#include "driver/gpio.h"
+
+#include <cassert>
+
+uint32_t micros() {
+    static uint32_t ticks = UINT32_MAX - 50;
+    return ticks++;
+}
+
+static uint32_t tick = 0x01020304;
+static TwoWire* receivingBus;
+uint32_t millis() { return tick; }
+void delay(uint32_t ms) {
+    tick += ms;
+    if (receivingBus) receivingBus->receiveNextChunk();
+}
+int heldLowPin = -1;
+int gpio_get_level(gpio_num_t pin) { return pin != heldLowPin; }
+
+static void check_remote_commands() {
+    TwoWire bus;
+    IthoHru350 remote(bus);
+    using Speed = IthoHru350::Speed;
+    assert(!remote.join());
+    assert(!remote.begin(17, 17));
+    assert(remote.begin(17, 18));
+    assert(bus.timeout == 200);
+    assert(!remote.join());
+    assert(remote.setId(0x12ABCD));
+
+    // Recorded by running IthoWiFi sendRemoteCmd at 13b28fd910f6a2ca940bb358e58c8834ba14040d
+    // with millis() = 0x01020304 and remote ID 12:AB:CD for the RFTCVE remote map.
+    // Every expected byte includes the I2C address phase synthesized by the Wire double.
+    assert(remote.join());
+    assert((bus.bytes == std::vector<uint8_t>{
+        0x82, 0x60, 0xC1, 0x01, 0x01, 0x1A, 0x01, 0x02, 0x03, 0x04, 0x16, 0x12,
+        0xAB, 0xCD, 0x00, 0x1F, 0xC9, 0x0C, 0x00, 0x22, 0xF1, 0x12, 0xAB, 0xCD,
+        0x01, 0x10, 0xE0, 0x12, 0xAB, 0xCD, 0x21, 0x00, 0x6A
+    }));
+    assert(remote.setSpeed(Speed::Low));
+    assert((bus.bytes == std::vector<uint8_t>{
+        0x82, 0x60, 0xC1, 0x01, 0x01, 0x11, 0x01, 0x02, 0x03, 0x04, 0x16, 0x12,
+        0xAB, 0xCD, 0x01, 0x22, 0xF1, 0x03, 0x00, 0x02, 0x04, 0x47, 0x00, 0x3C
+    }));
+    assert(remote.setSpeed(Speed::Medium));
+    assert((bus.bytes == std::vector<uint8_t>{
+        0x82, 0x60, 0xC1, 0x01, 0x01, 0x11, 0x01, 0x02, 0x03, 0x04, 0x16, 0x12,
+        0xAB, 0xCD, 0x02, 0x22, 0xF1, 0x03, 0x00, 0x03, 0x04, 0x45, 0x00, 0x3C
+    }));
+    assert(remote.setSpeed(Speed::High));
+    assert((bus.bytes == std::vector<uint8_t>{
+        0x82, 0x60, 0xC1, 0x01, 0x01, 0x11, 0x01, 0x02, 0x03, 0x04, 0x16, 0x12,
+        0xAB, 0xCD, 0x03, 0x22, 0xF1, 0x03, 0x00, 0x04, 0x04, 0x43, 0x00, 0x3C
+    }));
+
+    heldLowPin = 17;
+    assert(!remote.join());
+    heldLowPin = 18;
+    assert(!remote.join());
+    heldLowPin = -1;
+    assert(!remote.setSpeed(static_cast<Speed>(0)));
+    assert(bus.transmissions == 4);
+    bus.result = 2;
+    assert(!remote.setSpeed(Speed::Medium));
+    bus.result = 0;
+    bus.capacity = 31;
+    assert(!remote.join());
+    bus.capacity = 32;
+    assert(remote.join());
+    assert(!remote.setId(0x1000000));
+    assert(!remote.join());
+    assert(!remote.setId(0));
+    assert(!remote.setSpeed(Speed::Medium));
+}
+
+// Test replies include the two Itho address bytes in the checksum. The fake
+// target receives the I2C payload only, just as on the ESP32-S3.
+static TwoWire::Bytes reply(uint16_t opcode, const TwoWire::Bytes& payload) {
+    TwoWire::Bytes frame{0x82, uint8_t(opcode >> 8), uint8_t(opcode),
+                         0x01, static_cast<uint8_t>(payload.size())};
+    uint8_t checksum = 0x80;
+    frame.insert(frame.end(), payload.begin(), payload.end());
+    for (uint8_t byte : frame) checksum += byte;
+    frame.push_back(static_cast<uint8_t>(-checksum));
+    return frame;
+}
+
+static void check_live_readback() {
+    using Bytes = TwoWire::Bytes;
+    using Result = IthoHru350::ReadResult;
+    const Bytes device = reply(0x90E0, {0, 1, 0, 0x2B, 0x39, 5, 0});
+    Bytes format{0x91, 0x10, 0x10, 0x90, 0x10, 0x90};
+    format.resize(24, 0x00);
+    Bytes values{0x00, 0x05, 0x00, 0x00, 0x04, 0x76, 0x04, 0x7B, 0x02, 0xFA, 0x02, 0xF8};
+    values.resize(30, 0x00);
+    values.back() = 24;
+    const Bytes statusFormat = reply(0xA400, format);
+    const Bytes status = reply(0xA401, values);
+
+    TwoWire bus;
+    receivingBus = &bus;
+    IthoHru350 remote(bus);
+    assert(remote.begin(17, 18));
+    // The test status deliberately has different requested and measured RPMs.
+    bus.replies = {{device}, {statusFormat}, {{status.begin(), status.begin() + 13},
+                                             {status.begin() + 13, status.end()}}};
+    const auto first = remote.readFanStatus();
+    assert(first.result == Result::Ok);
+    assert(first.supplyRpm == 1147 && first.exhaustRpm == 760 && first.mode == 24);
+    assert((bus.writes == std::vector<Bytes>{{0x82, 0x80, 0x90, 0xE0, 0x04, 0x00, 0x8A},
+                                             {0x82, 0x80, 0x24, 0x00, 0x04, 0x00, 0xD6},
+                                             {0x82, 0x80, 0x24, 0x01, 0x04, 0x00, 0xD5}}));
+
+    // A second read from a shorter layout reports two new values and no mode.
+    format.resize(6);
+    values.resize(12);
+    values[6] = 0;
+    values[7] = 0;
+    values[11] = 0xEE;
+    const Bytes shorterFormat = reply(0xA400, format);
+    bus.replies = {{device}, {shorterFormat}, {reply(0xA401, values)}};
+    const auto second = remote.readFanStatus();
+    assert(second.result == Result::Ok);
+    assert(second.supplyRpm == 0 && second.exhaustRpm == 750 && second.mode == -1);
+
+    bus.replies = {{device}, {statusFormat}};
+    const auto missing = remote.readFanStatus();
+    assert(missing.result == Result::NoReply);
+    assert(missing.supplyRpm == 0 && missing.exhaustRpm == 0 && missing.mode == -1);
+
+    Bytes corrupt = status;
+    corrupt.back() ^= 1;
+    bus.replies = {{device}, {statusFormat}, {corrupt}};
+    assert(remote.readFanStatus().result == Result::InvalidReply);
+    values.pop_back();
+    bus.replies = {{device}, {shorterFormat}, {reply(0xA401, values)}};
+    assert(remote.readFanStatus().result == Result::InvalidReply);
+    bus.replies = {{reply(0x90E0, {0, 1, 0, 0x2B, 0x39, 6, 0})}};
+    assert(remote.readFanStatus().result == Result::UnsupportedDevice);
+
+    heldLowPin = 18;
+    assert(remote.readFanStatus().result == Result::BusBusy);
+    heldLowPin = -1;
+    bus.result = 2;
+    assert(remote.readFanStatus().result == Result::WriteFailed);
+    bus.result = 0;
+    assert(remote.setId(0x12ABCD));
+    assert(remote.setSpeed(IthoHru350::Speed::High));
+    receivingBus = nullptr;
+}
+
+int main() {
+    check_remote_commands();
+    check_live_readback();
+}

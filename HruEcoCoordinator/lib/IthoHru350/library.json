@@ -1,0 +1,7 @@
+{
+  "name": "IthoHru350",
+  "version": "1.0.0",
+  "description": "Wired RFT CVE virtual remote for the Itho HRU ECO 350",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}

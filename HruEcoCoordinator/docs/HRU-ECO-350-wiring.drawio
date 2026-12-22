@@ -1,0 +1,494 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="Electron" type="device" compressed="false" pages="2">
+  <diagram id="wiring" name="Wiring">
+    <mxGraphModel dx="1600" dy="980" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=39;fontStyle=1;" id="title" value="ESP32-S3-ETH to HRU ECO 350">
+          <mxGeometry x="48" y="29" width="1280" height="52" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=19;fontStyle=0;" id="subtitle" value="Waveshare ESP32-S3-POE-ETH, SKU 28771   ·   Wire1, 100 kHz I²C">
+          <mxGeometry x="49" y="83" width="1340" height="29" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=17;fontStyle=0;" id="folio" value="WIRING    /    1 of 2">
+          <mxGeometry x="1370" y="43" width="182" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="header-rule" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="120" as="sourcePoint" />
+            <mxPoint x="1552" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#ECF6F4;strokeColor=none;strokeWidth=1.5;" id="esp-header-strip" value="">
+          <mxGeometry x="48" y="144" width="712" height="39" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=17;fontStyle=1;" id="esp-header-strip-label" value="COORDINATOR   /   PoE via the Waveshare Ethernet jack">
+          <mxGeometry x="64" y="148" width="680" height="31" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#FFF5EA;strokeColor=none;strokeWidth=1.5;" id="hru-header-strip" value="">
+          <mxGeometry x="776" y="144" width="776" height="39" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=17;fontStyle=1;" id="hru-header-strip-label" value="HRU   /   Separate straight-through lead to the COM socket">
+          <mxGeometry x="792" y="148" width="746" height="31" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#006B64;strokeWidth=1.5;container=1;collapsible=0;" id="j1" value="">
+          <mxGeometry x="48" y="264" width="292" height="406" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=24;fontStyle=1;" id="j1-heading" value="ESP32-S3-ETH">
+          <mxGeometry x="16" y="11" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=17;fontStyle=0;" id="j1-detail" value="Waveshare 40-pin header">
+          <mxGeometry x="16" y="47" width="260" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="j1-divider" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="344" as="sourcePoint" />
+            <mxPoint x="340" y="344" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#163746;strokeWidth=1.5;container=1;collapsible=0;" id="u1" value="">
+          <mxGeometry x="592" y="264" width="416" height="406" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=24;fontStyle=1;" id="u1-heading" value="TinyTronics level shifter">
+          <mxGeometry x="16" y="11" width="384" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=17;fontStyle=0;" id="u1-detail" value="4-channel bidirectional board, SKU 000275">
+          <mxGeometry x="16" y="47" width="384" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="u1-divider" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="592" y="344" as="sourcePoint" />
+            <mxPoint x="1008" y="344" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=#A14C22;strokeWidth=1.5;container=1;collapsible=0;" id="j2" value="">
+          <mxGeometry x="1260" y="264" width="292" height="406" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=24;fontStyle=1;" id="j2-heading" value="HRU ECO 350">
+          <mxGeometry x="16" y="11" width="260" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=17;fontStyle=0;" id="j2-detail" value="8P8C COM / service socket">
+          <mxGeometry x="16" y="47" width="260" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="j2-divider" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="344" as="sourcePoint" />
+            <mxPoint x="1552" y="344" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="shape=ellipse;html=0;fillColor=#A14C22;strokeColor=#A14C22;strokeWidth=1.6;aspect=fixed;" id="j1-vbus" value="">
+          <mxGeometry x="288" y="106" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="j1-vbus-pin" value="Pin 40">
+          <mxGeometry x="16" y="91" width="85" height="22" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=14;fontStyle=0;" id="j1-vbus-schematic" value="H1.1">
+          <mxGeometry x="16" y="113" width="85" height="17" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=20;fontStyle=1;" id="j1-vbus-label" value="VBUS / 5 V">
+          <mxGeometry x="107" y="95" width="168" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="shape=ellipse;html=0;fillColor=#006B64;strokeColor=#006B64;strokeWidth=1.6;aspect=fixed;" id="j1-3v3" value="">
+          <mxGeometry x="288" y="156" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="j1-3v3-pin" value="Pin 36">
+          <mxGeometry x="16" y="141" width="85" height="22" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=14;fontStyle=0;" id="j1-3v3-schematic" value="H1.5">
+          <mxGeometry x="16" y="163" width="85" height="17" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=20;fontStyle=1;" id="j1-3v3-label" value="3V3">
+          <mxGeometry x="107" y="145" width="168" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="shape=ellipse;html=0;fillColor=#2D65BA;strokeColor=#2D65BA;strokeWidth=1.6;aspect=fixed;" id="j1-sda" value="">
+          <mxGeometry x="288" y="206" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="j1-sda-pin" value="Pin 32">
+          <mxGeometry x="16" y="191" width="85" height="22" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=14;fontStyle=0;" id="j1-sda-schematic" value="H1.9">
+          <mxGeometry x="16" y="213" width="85" height="17" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#2D65BA;fontSize=20;fontStyle=1;" id="j1-sda-label" value="IO16 / SDA">
+          <mxGeometry x="107" y="195" width="168" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="shape=ellipse;html=0;fillColor=#754CA7;strokeColor=#754CA7;strokeWidth=1.6;aspect=fixed;" id="j1-scl" value="">
+          <mxGeometry x="288" y="256" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="j1-scl-pin" value="Pin 29">
+          <mxGeometry x="16" y="241" width="85" height="22" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=14;fontStyle=0;" id="j1-scl-schematic" value="H1.12">
+          <mxGeometry x="16" y="263" width="85" height="17" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#754CA7;fontSize=20;fontStyle=1;" id="j1-scl-label" value="IO15 / SCL">
+          <mxGeometry x="107" y="245" width="168" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="shape=ellipse;html=0;fillColor=#506372;strokeColor=#506372;strokeWidth=1.6;aspect=fixed;" id="j1-gnd" value="">
+          <mxGeometry x="288" y="306" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="j1-gnd-pin" value="Pin 28">
+          <mxGeometry x="16" y="291" width="85" height="22" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=14;fontStyle=0;" id="j1-gnd-schematic" value="H1.13">
+          <mxGeometry x="16" y="313" width="85" height="17" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#506372;fontSize=20;fontStyle=1;" id="j1-gnd-label" value="GND">
+          <mxGeometry x="107" y="295" width="168" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#A14C22;strokeColor=#A14C22;strokeWidth=1.6;aspect=fixed;" id="u1-hv" value="">
+          <mxGeometry x="412" y="106" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=20;fontStyle=1;" id="u1-hv-label" value="HV / 5 V">
+          <mxGeometry x="246" y="95" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#006B64;strokeColor=#006B64;strokeWidth=1.6;aspect=fixed;" id="u1-lv" value="">
+          <mxGeometry x="-4" y="156" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=20;fontStyle=1;" id="u1-lv-label" value="LV / 3V3">
+          <mxGeometry x="16" y="145" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#2D65BA;strokeColor=#2D65BA;strokeWidth=1.6;aspect=fixed;" id="u1-lv2" value="">
+          <mxGeometry x="-4" y="206" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#2D65BA;fontSize=20;fontStyle=1;" id="u1-lv2-label" value="LV2">
+          <mxGeometry x="16" y="195" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#2D65BA;strokeColor=#2D65BA;strokeWidth=1.6;aspect=fixed;" id="u1-hv2" value="">
+          <mxGeometry x="412" y="206" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#2D65BA;fontSize=20;fontStyle=1;" id="u1-hv2-label" value="HV2">
+          <mxGeometry x="246" y="195" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#754CA7;strokeColor=#754CA7;strokeWidth=1.6;aspect=fixed;" id="u1-lv1" value="">
+          <mxGeometry x="-4" y="256" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#754CA7;fontSize=20;fontStyle=1;" id="u1-lv1-label" value="LV1">
+          <mxGeometry x="16" y="245" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#754CA7;strokeColor=#754CA7;strokeWidth=1.6;aspect=fixed;" id="u1-hv1" value="">
+          <mxGeometry x="412" y="256" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#754CA7;fontSize=20;fontStyle=1;" id="u1-hv1-label" value="HV1">
+          <mxGeometry x="246" y="245" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#506372;strokeColor=#506372;strokeWidth=1.6;aspect=fixed;" id="u1-gnd-left" value="">
+          <mxGeometry x="-4" y="306" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#506372;fontSize=20;fontStyle=1;" id="u1-gnd-left-label" value="GND">
+          <mxGeometry x="16" y="295" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="shape=ellipse;html=0;fillColor=#506372;strokeColor=#506372;strokeWidth=1.6;aspect=fixed;" id="u1-gnd-right" value="">
+          <mxGeometry x="412" y="306" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#506372;fontSize=20;fontStyle=1;" id="u1-gnd-right-label" value="GND">
+          <mxGeometry x="246" y="295" width="154" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="shape=ellipse;html=0;fillColor=#FFFFFF;strokeColor=#A14C22;strokeWidth=1.6;aspect=fixed;" id="com-5" value="">
+          <mxGeometry x="-4" y="106" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="com-5-pin" value="COM 5">
+          <mxGeometry x="16" y="97" width="83" height="26" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=16;fontStyle=1;" id="com-5-label" value="Supply (+15 V)">
+          <mxGeometry x="105" y="87" width="171" height="27" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="shape=ellipse;html=0;fillColor=#2D65BA;strokeColor=#2D65BA;strokeWidth=1.6;aspect=fixed;" id="com-7" value="">
+          <mxGeometry x="-4" y="206" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="com-7-pin" value="COM 7">
+          <mxGeometry x="16" y="197" width="83" height="26" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#2D65BA;fontSize=20;fontStyle=1;" id="com-7-label" value="SDA">
+          <mxGeometry x="105" y="196" width="171" height="27" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="shape=ellipse;html=0;fillColor=#754CA7;strokeColor=#754CA7;strokeWidth=1.6;aspect=fixed;" id="com-2" value="">
+          <mxGeometry x="-4" y="256" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="com-2-pin" value="COM 2">
+          <mxGeometry x="16" y="247" width="83" height="26" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#754CA7;fontSize=20;fontStyle=1;" id="com-2-label" value="SCL">
+          <mxGeometry x="105" y="246" width="171" height="27" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="shape=ellipse;html=0;fillColor=#506372;strokeColor=#506372;strokeWidth=1.6;aspect=fixed;" id="com-3" value="">
+          <mxGeometry x="-4" y="306" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="com-3-pin" value="COM 3">
+          <mxGeometry x="16" y="297" width="83" height="26" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#506372;fontSize=20;fontStyle=1;" id="com-3-label" value="GND">
+          <mxGeometry x="105" y="296" width="171" height="27" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="shape=ellipse;html=0;fillColor=#506372;strokeColor=#506372;strokeWidth=1.6;aspect=fixed;" id="com-4" value="">
+          <mxGeometry x="-4" y="349" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="com-4-pin" value="COM 4">
+          <mxGeometry x="16" y="340" width="83" height="26" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#506372;fontSize=20;fontStyle=1;" id="com-4-label" value="GND">
+          <mxGeometry x="105" y="339" width="171" height="27" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=15;fontStyle=1;" id="com-5-open" value="LEAVE OPEN">
+          <mxGeometry x="104" y="115" width="172" height="20" as="geometry" />
+        </mxCell>
+        <mxCell parent="j2" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=16;fontStyle=0;" id="spare-com" value="Leave COM 1, 6 and 8 open.">
+          <mxGeometry x="16" y="374" width="260" height="25" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=16;fontStyle=0;" id="spare-channels" value="Leave both ends of channels 3 and 4 open.">
+          <mxGeometry x="16" y="371" width="384" height="28" as="geometry" />
+        </mxCell>
+        <mxCell parent="j1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=16;fontStyle=0;" id="poe-fitted" value="PoE expansion board fitted">
+          <mxGeometry x="16" y="371" width="260" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-vbus-hv" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#A14C22;strokeWidth=3;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="j1-vbus" target="u1-hv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="462" y="374" />
+              <mxPoint x="462" y="229" />
+              <mxPoint x="1117" y="229" />
+              <mxPoint x="1117" y="374" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=19;fontStyle=1;" id="vbus-wire-label" value="5 V FROM WAVESHARE VBUS TO HV">
+          <mxGeometry x="465" y="195" width="648" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-3v3-lv" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#006B64;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="j1-3v3" target="u1-lv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-sda-lv" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#2D65BA;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="j1-sda" target="u1-lv2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-scl-lv" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#754CA7;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="j1-scl" target="u1-lv1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-sda-hv" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#2D65BA;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="u1-hv2" target="com-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-scl-hv" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#754CA7;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="u1-hv1" target="com-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=#2D65BA;fontSize=26;fontStyle=0;" id="sda-direction" value="↔">
+          <mxGeometry x="172" y="195" width="72" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=#754CA7;fontSize=26;fontStyle=0;" id="scl-direction" value="↔">
+          <mxGeometry x="172" y="245" width="72" height="30" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="shape=ellipse;html=0;fillColor=#506372;strokeColor=#506372;strokeWidth=1.6;aspect=fixed;" id="ground-junction" value="">
+          <mxGeometry x="1166" y="570" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-gnd-esp" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#506372;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="j1-gnd" target="u1-gnd-left">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-gnd-in-module" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#506372;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="u1-gnd-left" target="u1-gnd-right">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="603" y="574" />
+              <mxPoint x="603" y="603" />
+              <mxPoint x="997" y="603" />
+              <mxPoint x="997" y="574" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wire-gnd-hru" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#506372;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="u1-gnd-right" target="ground-junction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-gnd-com-3" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#506372;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="ground-junction" target="com-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wire-gnd-com-4" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#506372;strokeWidth=2.5;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;" source="ground-junction" target="com-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="617" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="u1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=#506372;fontSize=17;fontStyle=1;" id="common-ground-label" value="Common ground">
+          <mxGeometry x="119" y="306" width="178" height="28" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#ECF6F4;strokeColor=none;strokeWidth=1.5;" id="check-panel" value="">
+          <mxGeometry x="48" y="714" width="712" height="154" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=23;fontStyle=1;" id="check-heading" value="Check the supply before attaching COM">
+          <mxGeometry x="65" y="729" width="680" height="29" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="check-text" value="With PoE as the sole supply, measure about 5 V from pin 40 (VBUS)&#10;to pin 28 (GND). Check for about 3.3 V on LV1 and LV2 and about&#10;5 V on HV1 and HV2 with COM disconnected.">
+          <mxGeometry x="65" y="765" width="674" height="81" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#FFF5EA;strokeColor=none;strokeWidth=1.5;" id="sequence-panel" value="">
+          <mxGeometry x="776" y="714" width="776" height="154" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#A14C22;fontSize=23;fontStyle=1;" id="sequence-heading" value="Power the HRU first">
+          <mxGeometry x="794" y="729" width="739" height="29" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="sequence-text" value="Unplug the service lead before power-cycling the HRU while PoE&#10;stays on. The HV pull-ups can feed an unpowered HRU via SDA and SCL.">
+          <mxGeometry x="794" y="765" width="729" height="81" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=18;fontStyle=0;" id="wiring-footer" value="Use a numbered COM breakout and keep the service lead separate from Ethernet equipment.">
+          <mxGeometry x="48" y="901" width="1504" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="parts" name="Parts and assembly">
+    <mxGraphModel dx="1600" dy="980" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=39;fontStyle=1;" id="title" value="Parts and assembly">
+          <mxGeometry x="48" y="29" width="1280" height="52" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=19;fontStyle=0;" id="subtitle" value="The Waveshare supplies both converter rails. The converter and the two devices share ground.">
+          <mxGeometry x="49" y="83" width="1340" height="29" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=17;fontStyle=0;" id="folio" value="PARTS    /    2 of 2">
+          <mxGeometry x="1370" y="43" width="182" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="header-rule" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="120" as="sourcePoint" />
+            <mxPoint x="1552" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#EAF1F4;strokeColor=none;strokeWidth=1.5;" id="part-list-heading" value="">
+          <mxGeometry x="48" y="146" width="1504" height="43" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=16;fontStyle=1;" id="part-heading-0" value="QTY">
+          <mxGeometry x="65" y="151" width="72" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=16;fontStyle=1;" id="part-heading-1" value="PART">
+          <mxGeometry x="151" y="151" width="406" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=16;fontStyle=1;" id="part-heading-2" value="CONNECTION OR PLACEMENT">
+          <mxGeometry x="584" y="151" width="950" height="34" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1.5;" id="part-row-0" value="">
+          <mxGeometry x="48" y="189" width="1504" height="75" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-0-value-0" value="1">
+          <mxGeometry x="65" y="194" width="72" height="65" as="geometry" />
+        </mxCell>
+        <UserObject id="part-row-0-value-1" label="TinyTronics 000275" link="https://www.tinytronics.nl/en/communication-and-signals/level-converters/spi-i2c-uart-bi-directional-logic-level-converter-4-channel">
+          <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=19;fontStyle=1;">
+            <mxGeometry x="151" y="194" width="406" height="65" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-0-value-2" value="Four-channel bidirectional level shifter. Solder the included headers and use channels 1 and 2 for I²C.">
+          <mxGeometry x="584" y="194" width="950" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="part-row-0-rule" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="264" as="sourcePoint" />
+            <mxPoint x="1552" y="264" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#F5F8F9;strokeColor=none;strokeWidth=1.5;" id="part-row-1" value="">
+          <mxGeometry x="48" y="264" width="1504" height="75" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-1-value-0" value="1">
+          <mxGeometry x="65" y="269" width="72" height="65" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=1;" id="part-row-1-value-1" value="Numbered 8P8C terminal breakout">
+          <mxGeometry x="151" y="269" width="406" height="65" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-1-value-2" value="Wire COM 2 and 7 plus ground contacts 3 and 4. Leave COM 5 open.">
+          <mxGeometry x="584" y="269" width="950" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="part-row-1-rule" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="339" as="sourcePoint" />
+            <mxPoint x="1552" y="339" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=1.5;" id="part-row-2" value="">
+          <mxGeometry x="48" y="339" width="1504" height="75" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-2-value-0" value="1">
+          <mxGeometry x="65" y="344" width="72" height="65" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=1;" id="part-row-2-value-1" value="Short straight-through 8P8C lead">
+          <mxGeometry x="151" y="344" width="406" height="65" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-2-value-2" value="Connect the breakout to the HRU COM socket. The IthoWiFi add-on manual uses a 25 cm patch lead.">
+          <mxGeometry x="584" y="344" width="950" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="part-row-2-rule" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="414" as="sourcePoint" />
+            <mxPoint x="1552" y="414" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="rounded=0;html=0;fillColor=#F5F8F9;strokeColor=none;strokeWidth=1.5;" id="part-row-3" value="">
+          <mxGeometry x="48" y="414" width="1504" height="75" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-3-value-0" value="1 set">
+          <mxGeometry x="65" y="419" width="72" height="65" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=1;" id="part-row-3-value-1" value="Hookup wires for both sides">
+          <mxGeometry x="151" y="419" width="406" height="65" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="part-row-3-value-2" value="Use five leads from the Waveshare. Run SDA, SCL and common GND to the breakout.">
+          <mxGeometry x="584" y="419" width="950" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="part-row-3-rule" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="489" as="sourcePoint" />
+            <mxPoint x="1552" y="489" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=26;fontStyle=1;" id="numbering-heading" value="Pin numbering">
+          <mxGeometry x="48" y="542" width="711" height="37" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="numbering-text" value="IO16 and IO15 match the labels printed on the Waveshare board.&#10;Pin numbers use the board layout. H1.x refers to the schematic.&#10;Keep the optional camera unplugged.&#10;Check COM numbering with the breakout and lead disconnected.">
+          <mxGeometry x="48" y="587" width="691" height="100" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=26;fontStyle=1;" id="board-heading" value="Converter connections">
+          <mxGeometry x="805" y="542" width="747" height="37" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=19;fontStyle=0;" id="board-text" value="Use the labels printed on the module. VBUS goes to HV and 3V3 goes&#10;to LV. Both GND terminals are common. The module provides the&#10;pull-ups for both rails.">
+          <mxGeometry x="805" y="587" width="720" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="parts-sources-rule" parent="1" edge="1" style="endArrow=none;startArrow=none;rounded=0;strokeColor=#AABDC5;strokeWidth=1;noEdgeStyle=1;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.5;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="48" y="743" as="sourcePoint" />
+            <mxPoint x="1552" y="743" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=20;fontStyle=1;" id="source-heading" value="Source drawings">
+          <mxGeometry x="48" y="759" width="220" height="32" as="geometry" />
+        </mxCell>
+        <UserObject id="wave-pinout" label="Waveshare pinout" link="https://docs.waveshare.com/ESP32-S3-ETH#pinout-definition">
+          <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=18;fontStyle=1;">
+            <mxGeometry x="48" y="803" width="204" height="32" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#163746;fontSize=18;fontStyle=1;" id="wave-schematic" value="Waveshare schematic">
+          <mxGeometry x="267" y="803" width="226" height="32" as="geometry" />
+        </mxCell>
+        <UserObject id="itho-pcb" label="IthoWiFi COM reference" link="https://github.com/arjenhiemstra/ithowifi_hardware/blob/895bef44dce70997e985deaf8b8cdaebc1d2c765/non-cve%20wifi%20module/ithowifi_4l.kicad_pcb#L1398-L1416">
+          <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=18;fontStyle=1;">
+            <mxGeometry x="514" y="803" width="248" height="32" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="itho-manual" label="IthoWiFi add-on manual" link="https://www.nrgwatch.nl/en/pages/manual">
+          <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=18;fontStyle=1;">
+            <mxGeometry x="789" y="803" width="221" height="32" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="shifter-schematic" label="SparkFun shifter schematic" link="https://cdn.sparkfun.com/datasheets/BreakoutBoards/Logic_Level_Bidirectional.pdf">
+          <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#006B64;fontSize=18;fontStyle=1;">
+            <mxGeometry x="1038" y="803" width="270" height="32" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=16;fontStyle=0;" id="wave-schematic-path" value="Sensors/datasheet/ESP32-S3-ETH-Schematic.pdf">
+          <mxGeometry x="267" y="835" width="680" height="26" as="geometry" />
+        </mxCell>
+        <mxCell parent="1" vertex="1" style="text;html=0;whiteSpace=wrap;rounded=0;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Helvetica;fontColor=#516976;fontSize=17;fontStyle=0;" id="parts-footer" value="The published schematics establish the connections shown. Verify continuity, supply voltages and I²C operation on the assembled interface.">
+          <mxGeometry x="48" y="892" width="1504" height="45" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

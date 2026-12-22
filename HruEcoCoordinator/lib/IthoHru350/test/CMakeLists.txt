@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.15)
+project(IthoHru350Tests LANGUAGES CXX)
+enable_testing()
+add_executable(remote_frames remote.cpp ../src/IthoHru350.cpp)
+target_include_directories(remote_frames PRIVATE . ../src)
+target_compile_features(remote_frames PRIVATE cxx_std_11)
+add_test(NAME remote_frames COMMAND remote_frames)
