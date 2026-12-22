@@ -10,7 +10,7 @@
 #include "LittleFS.hpp"
 #include "VentilationState.hpp"
 
-#define COORDINATOR_VERSION "2.9-hru350"
+#define COORDINATOR_VERSION "S3POE 3.0 hru350"
 
 AsyncWebServer server(80);
 

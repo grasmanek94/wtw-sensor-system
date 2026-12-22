@@ -1,6 +1,6 @@
 #include "SensorLocation.hpp"
 
-#define SENSOR_VERSION "2.8"
+#define SENSOR_VERSION "S3POE 3.0"
 
 extern const char* SENSOR_VERSION_STR;
 
