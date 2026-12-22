@@ -148,7 +148,7 @@ static const char* itho_link_status(IthoHru350::ReadResult result) {
     case Result::NoReply:           return "No reply from the HRU";
     case Result::InvalidReply:      return "Invalid reply from the HRU";
     case Result::UnsupportedDevice: return "Device replied with an unsupported model or firmware";
-    case Result::UnsupportedFormat: return "HRU replied with an unsupported status format";
+    case Result::UnsupportedFormat: return "HRU returned an empty status format";
     }
     return "Unavailable";
 }
@@ -182,8 +182,8 @@ void http_page_itho(AsyncWebServerRequest* request) {
     page += FPSTR(itho_html_status_table);
     const String cells[] = {
         itho_status_value(status.requestedFanPercent),
-        String(status.supplyRpm),
-        String(status.exhaustRpm),
+        itho_status_value(status.supplyRpm),
+        itho_status_value(status.exhaustRpm),
         itho_status_value(status.unitStatus),
         itho_status_value(status.faultCode),
         itho_status_value(status.bypassPosition),

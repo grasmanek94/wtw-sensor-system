@@ -129,7 +129,24 @@ static void check_live_readback() {
                                              {0x82, 0x80, 0x24, 0x00, 0x04, 0x00, 0xD6},
                                              {0x82, 0x80, 0x24, 0x01, 0x04, 0x00, 0xD5}}));
 
-    // A second read from a shorter layout reports two new values and no mode.
+    // Extra trailing fields and a scaled RPM can coexist with an unavailable fan reading.
+    Bytes extendedFormat = format;
+    Bytes extendedValues = values;
+    extendedFormat[3] = 0x91;
+    extendedValues[6] = 0x3D;
+    extendedValues[7] = 0x3B;
+    extendedValues[10] = 0xFF;
+    extendedValues[11] = 0xFF;
+    extendedFormat.resize(31, 0);
+    extendedFormat.push_back(0x20);
+    extendedValues.insert(extendedValues.end(), 11, 0);
+    bus.replies = {{device}, {reply(0xA400, extendedFormat)}, {reply(0xA401, extendedValues)}};
+    const auto extended = remote.readFanStatus();
+    assert(extended.result == Result::Ok);
+    assert(extended.supplyRpm == 1567.5 && std::isnan(extended.exhaustRpm));
+    assert(extended.faultCode == 8 && extended.mode == 24);
+
+    // A shorter layout reports two new values and no mode.
     format.resize(6);
     format[0] = 0x1F;
     values.resize(12);
@@ -147,10 +164,19 @@ static void check_live_readback() {
     assert(std::isnan(second.bypassPosition) && std::isnan(second.valvePosition));
     assert(std::isnan(second.supplyTempC) && std::isnan(second.exhaustTempC));
 
+    bus.replies = {{device}, {reply(0xA400, Bytes(format.begin(), format.begin() + 4))},
+                            {reply(0xA401, Bytes(values.begin(), values.begin() + 8))}};
+    const auto partial = remote.readFanStatus();
+    assert(partial.result == Result::Ok);
+    assert(partial.supplyRpm == 0 && std::isnan(partial.exhaustRpm));
+
+    bus.replies = {{device}, {reply(0xA400, {})}};
+    assert(remote.readFanStatus().result == Result::UnsupportedFormat);
+
     bus.replies = {{device}, {statusFormat}};
     const auto missing = remote.readFanStatus();
     assert(missing.result == Result::NoReply);
-    assert(missing.supplyRpm == 0 && missing.exhaustRpm == 0 && missing.mode == -1);
+    assert(std::isnan(missing.supplyRpm) && std::isnan(missing.exhaustRpm) && missing.mode == -1);
     assert(std::isnan(missing.requestedFanPercent) && std::isnan(missing.supplyTempC));
 
     Bytes corrupt = status;

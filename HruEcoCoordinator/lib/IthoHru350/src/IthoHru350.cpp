@@ -67,17 +67,6 @@ double decodeStatusValue(uint8_t format, const uint8_t* data) {
     return static_cast<double>(value) / divisors[format & 0x0F];
 }
 
-bool decodeRpm(uint8_t format, const uint8_t* data, uint16_t& rpm) {
-    if (format != 0x10 && format != 0x5B && format != 0x90) {
-        return false;
-    }
-    const uint16_t value = readU16(data);
-    if (format == 0x90 && value >= 0x8000) {
-        return false;
-    }
-    rpm = value;
-    return true;
-}
 }
 
 bool IthoHru350::begin(int sda, int scl) {
@@ -264,18 +253,21 @@ IthoHru350::FanStatus IthoHru350::readFanStatus() {
         return status;
     }
     const size_t fieldCount = reply_[5];
-    constexpr size_t maxFields = 30; // Upstream HRU 350 map for firmware 1, 3, 4 and 5.
-    if (fieldCount <= exhaustField || fieldCount > maxFields) {
+    if (fieldCount == 0) {
         status.result = ReadResult::UnsupportedFormat;
         return status;
     }
-    uint8_t format[maxFields];
-    size_t offsets[maxFields];
+    constexpr size_t mappedFields = modeField + 1;
+    uint8_t format[mappedFields];
+    size_t offsets[mappedFields];
     size_t dataSize = 0;
     for (size_t field = 0; field < fieldCount; ++field) {
-        format[field] = reply_[replyHeaderSize + field];
-        offsets[field] = dataSize;
-        dataSize += fieldWidth(format[field]);
+        const uint8_t fieldFormat = reply_[replyHeaderSize + field];
+        if (field < mappedFields) {
+            format[field] = fieldFormat;
+            offsets[field] = dataSize;
+        }
+        dataSize += fieldWidth(fieldFormat);
     }
 
     status.result = query(0x2401);
@@ -287,15 +279,14 @@ IthoHru350::FanStatus IthoHru350::readFanStatus() {
         status.result = ReadResult::InvalidReply;
         return status;
     }
-    if (!decodeRpm(format[supplyField], data + offsets[supplyField], status.supplyRpm) ||
-        !decodeRpm(format[exhaustField], data + offsets[exhaustField], status.exhaustRpm)) {
-        status.result = ReadResult::UnsupportedFormat;
-        return status;
-    }
     const auto readField = [&](size_t field) {
         return field < fieldCount ? decodeStatusValue(format[field], data + offsets[field])
                                   : FanStatus::unavailableValue;
     };
+    const double supplyRpm = readField(supplyField);
+    const double exhaustRpm = readField(exhaustField);
+    status.supplyRpm = supplyRpm >= 0 ? supplyRpm : FanStatus::unavailableValue;
+    status.exhaustRpm = exhaustRpm >= 0 ? exhaustRpm : FanStatus::unavailableValue;
     status.requestedFanPercent = readField(fanPercentField);
     status.unitStatus = readField(statusField);
     status.faultCode = readField(faultCodeField);

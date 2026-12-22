@@ -17,8 +17,8 @@ public:
     struct FanStatus {
         static constexpr double unavailableValue = std::numeric_limits<double>::quiet_NaN();
         ReadResult result = ReadResult::Unavailable;
-        uint16_t supplyRpm = 0;
-        uint16_t exhaustRpm = 0;
+        double supplyRpm = unavailableValue;
+        double exhaustRpm = unavailableValue;
         int mode = -1;
         double requestedFanPercent = unavailableValue;
         double unitStatus = unavailableValue;
