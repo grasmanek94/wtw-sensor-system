@@ -15,8 +15,16 @@ constexpr uint32_t busFrequency = 100000U;
 constexpr size_t replyHeaderSize = 6;
 constexpr size_t replyOverhead = replyHeaderSize + 1; // Header and checksum
 constexpr uint32_t replyTimeout = 125;
+// Positions in the IthoWifi HRU 350 status map for firmware 1, 3, 4 and 5.
+constexpr size_t fanPercentField = 0;
 constexpr size_t supplyField = 3;
 constexpr size_t exhaustField = 5;
+constexpr size_t supplyTempField = 6;
+constexpr size_t exhaustTempField = 7;
+constexpr size_t statusField = 8;
+constexpr size_t valveField = 11;
+constexpr size_t bypassField = 12;
+constexpr size_t faultCodeField = 22;
 constexpr size_t modeField = 23;
 
 uint8_t checksum(const uint8_t* bytes, size_t length) {
@@ -41,6 +49,22 @@ size_t fieldWidth(uint8_t format) {
 
 uint16_t readU16(const uint8_t* data) {
     return (uint16_t(data[0]) << 8) | data[1];
+}
+
+double decodeStatusValue(uint8_t format, const uint8_t* data) {
+    // The low nibble selects the scale. Bit 7 makes the big-endian value signed.
+    constexpr uint32_t divisors[] = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000,
+                                    100000000, 1, 1, 1, 1, 1, 256, 2};
+    const size_t width = fieldWidth(format);
+    int64_t value = 0;
+    for (size_t byte = 0; byte < width; ++byte) {
+        value = (value << 8) | data[byte];
+    }
+    const int64_t range = int64_t{1} << (8 * width);
+    if ((format & 0x80) && value >= range / 2) {
+        value -= range;
+    }
+    return static_cast<double>(value) / divisors[format & 0x0F];
 }
 
 bool decodeRpm(uint8_t format, const uint8_t* data, uint16_t& rpm) {
@@ -268,6 +292,17 @@ IthoHru350::FanStatus IthoHru350::readFanStatus() {
         status.result = ReadResult::UnsupportedFormat;
         return status;
     }
+    const auto readField = [&](size_t field) {
+        return field < fieldCount ? decodeStatusValue(format[field], data + offsets[field])
+                                  : FanStatus::unavailableValue;
+    };
+    status.requestedFanPercent = readField(fanPercentField);
+    status.unitStatus = readField(statusField);
+    status.faultCode = readField(faultCodeField);
+    status.bypassPosition = readField(bypassField);
+    status.valvePosition = readField(valveField);
+    status.supplyTempC = readField(supplyTempField);
+    status.exhaustTempC = readField(exhaustTempField);
     if (fieldCount > modeField) {
         const uint8_t* mode = data + offsets[modeField];
         switch (format[modeField]) {

@@ -9,6 +9,7 @@
 #include <Update.h>
 
 #include <algorithm>
+#include <cmath>
 #include <mutex>
 
 static const int INVALID_DEVICE_ID = -1;
@@ -81,9 +82,34 @@ static const char itho_html_header[] PROGMEM = R"rawliteral(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <title>Itho HRU ECO 350</title>
+  <style>
+    .status-table { overflow-x: auto; margin: 1em 0; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 0.35em 0.5em; white-space: nowrap; }
+    th { text-align: left; }
+    td { text-align: right; }
+  </style>
 </head>
 <body>
   <h1>Itho HRU ECO 350</h1>
+)rawliteral";
+
+static const char itho_html_status_table[] PROGMEM = R"rawliteral(
+  <div class="status-table">
+    <table aria-label="Live HRU status">
+      <thead><tr>
+        <th scope="col" title="Requested fan speed reported by the HRU">Current FAN Speed %</th>
+        <th scope="col" title="Measured supply fan speed">IN RPM</th>
+        <th scope="col" title="Measured exhaust fan speed">OUT RPM</th>
+        <th scope="col">Status</th>
+        <th scope="col">Fault Code</th>
+        <th scope="col">Bypass</th>
+        <th scope="col">Valve</th>
+        <th scope="col">Mode</th>
+        <th scope="col" title="Degrees Celsius">Supply Temp</th>
+        <th scope="col" title="Degrees Celsius">Exhaust Temp</th>
+      </tr></thead>
+      <tbody><tr>
 )rawliteral";
 
 static const char itho_html_controls[] PROGMEM = R"rawliteral(
@@ -127,17 +153,12 @@ static const char* itho_link_status(IthoHru350::ReadResult result) {
     return "Unavailable";
 }
 
-static String itho_mode_label(int mode) {
-    switch (mode) {
-    case -1: return "Unavailable";
-    case 1:  return "Low";
-    case 2:  return "Medium";
-    case 3:  return "High";
-    case 13: return "Timer";
-    case 24: return "Auto";
-    case 25: return "Auto night";
-    default: return "Unknown (code " + String(mode) + ")";
+static String itho_status_value(double value, bool fixed_decimals = false) {
+    if (std::isnan(value)) {
+        return "Unavailable";
     }
+    const unsigned int decimals = (fixed_decimals || std::trunc(value) != value) ? 2 : 0;
+    return String(value, decimals);
 }
 
 void http_page_itho(AsyncWebServerRequest* request) {
@@ -157,13 +178,26 @@ void http_page_itho(AsyncWebServerRequest* request) {
 
     page += F("<dl><dt>I2C status</dt><dd>");
     page += itho_link_status(status.result);
-    page += F("</dd><dt>Current mode</dt><dd>");
-    page += have_reading ? itho_mode_label(status.mode) : String("Unavailable");
-    page += F("</dd><dt>Supply fan</dt><dd>");
-    page += have_reading ? String(status.supplyRpm) + " RPM" : String("Unavailable");
-    page += F("</dd><dt>Exhaust fan</dt><dd>");
-    page += have_reading ? String(status.exhaustRpm) + " RPM" : String("Unavailable");
     page += F("</dd></dl>");
+    page += FPSTR(itho_html_status_table);
+    const String cells[] = {
+        itho_status_value(status.requestedFanPercent),
+        String(status.supplyRpm),
+        String(status.exhaustRpm),
+        itho_status_value(status.unitStatus),
+        itho_status_value(status.faultCode),
+        itho_status_value(status.bypassPosition),
+        itho_status_value(status.valvePosition),
+        status.mode >= 0 ? String(status.mode) : String("Unavailable"),
+        itho_status_value(status.supplyTempC, true),
+        itho_status_value(status.exhaustTempC, true),
+    };
+    for (const String& value : cells) {
+        page += F("<td>");
+        page += have_reading ? value : String("Unavailable");
+        page += F("</td>");
+    }
+    page += F("</tr></tbody></table></div>\n");
     page += FPSTR(itho_html_controls);
 
     auto* response = request->beginResponse(HTTP_OK, "text/html", page.c_str());

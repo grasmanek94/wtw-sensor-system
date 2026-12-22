@@ -6,6 +6,7 @@
 #include "driver/gpio.h"
 
 #include <cassert>
+#include <cmath>
 
 uint32_t micros() {
     static uint32_t ticks = UINT32_MAX - 50;
@@ -94,11 +95,20 @@ static void check_live_readback() {
     using Bytes = TwoWire::Bytes;
     using Result = IthoHru350::ReadResult;
     const Bytes device = reply(0x90E0, {0, 1, 0, 0x2B, 0x39, 5, 0});
-    Bytes format{0x91, 0x10, 0x10, 0x90, 0x10, 0x90};
+    Bytes format{0x91, 0x10, 0x10, 0x90, 0x10, 0x90, 0x92, 0x92, 0x00, 0x92, 0x92, 0x10, 0x00};
     format.resize(24, 0x00);
-    Bytes values{0x00, 0x05, 0x00, 0x00, 0x04, 0x76, 0x04, 0x7B, 0x02, 0xFA, 0x02, 0xF8};
-    values.resize(30, 0x00);
-    values.back() = 24;
+    Bytes values{
+        0x01, 0x40,                         // Requested fan speed, 32%
+        0x00, 0x00,                         // Balance
+        0x04, 0x76, 0x04, 0x7B,             // Requested and measured supply RPM
+        0x02, 0xFA, 0x02, 0xF8,             // Requested and measured exhaust RPM
+        0x07, 0x32, 0xF9, 0xF7,             // Supply 18.42 C, exhaust -15.45 C
+        0x00,                               // Status
+        0x07, 0x32, 0xF9, 0xF7,             // Room and outdoor temperatures
+        0x00, 0x01, 0x02,                   // Valve and bypass positions
+    };
+    values.insert(values.end(), 9, 0x00);     // Fields 13 to 21
+    values.insert(values.end(), {8, 24});   // Fault code and mode
     const Bytes statusFormat = reply(0xA400, format);
     const Bytes status = reply(0xA401, values);
 
@@ -112,13 +122,19 @@ static void check_live_readback() {
     const auto first = remote.readFanStatus();
     assert(first.result == Result::Ok);
     assert(first.supplyRpm == 1147 && first.exhaustRpm == 760 && first.mode == 24);
+    assert(first.requestedFanPercent == 32 && first.unitStatus == 0 && first.faultCode == 8);
+    assert(first.bypassPosition == 2 && first.valvePosition == 1);
+    assert(std::abs(first.supplyTempC - 18.42) < 0.001 && std::abs(first.exhaustTempC + 15.45) < 0.001);
     assert((bus.writes == std::vector<Bytes>{{0x82, 0x80, 0x90, 0xE0, 0x04, 0x00, 0x8A},
                                              {0x82, 0x80, 0x24, 0x00, 0x04, 0x00, 0xD6},
                                              {0x82, 0x80, 0x24, 0x01, 0x04, 0x00, 0xD5}}));
 
     // A second read from a shorter layout reports two new values and no mode.
     format.resize(6);
+    format[0] = 0x1F;
     values.resize(12);
+    values[0] = 0;
+    values[1] = 65;  // 32.5% using a divisor of 2
     values[6] = 0;
     values[7] = 0;
     values[11] = 0xEE;
@@ -127,11 +143,15 @@ static void check_live_readback() {
     const auto second = remote.readFanStatus();
     assert(second.result == Result::Ok);
     assert(second.supplyRpm == 0 && second.exhaustRpm == 750 && second.mode == -1);
+    assert(second.requestedFanPercent == 32.5 && std::isnan(second.unitStatus) && std::isnan(second.faultCode));
+    assert(std::isnan(second.bypassPosition) && std::isnan(second.valvePosition));
+    assert(std::isnan(second.supplyTempC) && std::isnan(second.exhaustTempC));
 
     bus.replies = {{device}, {statusFormat}};
     const auto missing = remote.readFanStatus();
     assert(missing.result == Result::NoReply);
     assert(missing.supplyRpm == 0 && missing.exhaustRpm == 0 && missing.mode == -1);
+    assert(std::isnan(missing.requestedFanPercent) && std::isnan(missing.supplyTempC));
 
     Bytes corrupt = status;
     corrupt.back() ^= 1;

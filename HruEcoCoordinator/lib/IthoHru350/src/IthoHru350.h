@@ -2,6 +2,7 @@
 
 #include <Wire.h>
 #include <atomic>
+#include <limits>
 
 // One RFT CVE (536-0124) virtual remote on the HRU ECO 350 service bus.
 // Serialize calls when sharing a remote between tasks. A successful send means an I2C ACK.
@@ -14,10 +15,18 @@ public:
     };
 
     struct FanStatus {
+        static constexpr double unavailableValue = std::numeric_limits<double>::quiet_NaN();
         ReadResult result = ReadResult::Unavailable;
         uint16_t supplyRpm = 0;
         uint16_t exhaustRpm = 0;
         int mode = -1;
+        double requestedFanPercent = unavailableValue;
+        double unitStatus = unavailableValue;
+        double faultCode = unavailableValue;
+        double bypassPosition = unavailableValue;
+        double valvePosition = unavailableValue;
+        double supplyTempC = unavailableValue;
+        double exhaustTempC = unavailableValue;
     };
 
     explicit IthoHru350(TwoWire& bus) : bus_(bus) {}
