@@ -201,7 +201,7 @@ void init_ethernet() {
 
 bool is_ethernet_connected()
 {
-    return ethernet_connected;
+    return ethernet_connected || ethernet_ipv6_link_local_ready;
 }
 
 void ethernet_get_mac(uint8_t* const mac)
