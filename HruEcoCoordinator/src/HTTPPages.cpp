@@ -632,9 +632,11 @@ String config_html_processor(const String& var)
 		ADD_OPTION_FUNC(subnet, "Subnet Mask");
 		ADD_OPTION_FUNC(primary_dns, "Primary DNS IP Address");
 		ADD_OPTION_FUNC(secondary_dns, "Secondary DNS IP Address");	
-		const String ipv6 = ETH.hasLinkLocalIPv6() ? ETH.linkLocalIPv6().toString() : String("Unavailable");
+		String ipv6 = ETH.hasLinkLocalIPv6() ? html_encode(ETH.linkLocalIPv6().toString(true)) : String("Unavailable");
+		// Keep the scope suffix literal when it crosses a template buffer boundary.
+		ipv6.replace("%", "&#37;");
 		html += "<label for=\"ipv6_link_local\">IPv6 Link-Local Address</label><br>\n"
-			"<input type=\"text\" id=\"ipv6_link_local\" value=\"" + html_encode(ipv6) + "\" readonly><br>\n";
+			"<input type=\"text\" id=\"ipv6_link_local\" value=\"" + ipv6 + "\" readonly><br>\n";
 	}
 	else if(var == "config_set_3") {
 		ADD_OPTION(use_rh_headroom_mode, "Use relative humidity headroom calculations to try to save power, requires presence of outside/inlet temp & RH sensor (mapped to location SENSOR_LOCATION::NEW_AIR_INLET)");
