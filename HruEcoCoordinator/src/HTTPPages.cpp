@@ -4,6 +4,7 @@
 #include "LittleFS.hpp"
 #include "VentilationState.hpp"
 
+#include <ArduinoJson.h>
 #include <ESPAsyncWebServer.h>
 #include <ETH.h>
 #include <Update.h>
@@ -168,6 +169,41 @@ void http_page_itho(AsyncWebServerRequest* request) {
 
     const auto status = read_itho_fan_status();
     const bool have_reading = status.result == IthoHru350::ReadResult::Ok;
+    const char* link_status = itho_link_status(status.result);
+    const struct {
+        const char* key;
+        double value;
+        bool fixed_decimals = false;
+    } fields[] = {
+        {"fan_speed_percent", status.requestedFanPercent},
+        {"supply_rpm", status.supplyRpm},
+        {"exhaust_rpm", status.exhaustRpm},
+        {"status", status.unitStatus},
+        {"fault_code", status.faultCode},
+        {"bypass_position", status.bypassPosition},
+        {"valve_position", status.valvePosition},
+        {"mode", status.mode >= 0 ? static_cast<double>(status.mode) : NAN},
+        {"supply_temp_c", status.supplyTempC, true},
+        {"exhaust_temp_c", status.exhaustTempC, true},
+    };
+
+    const auto* format = request->getParam("format");
+    if (format && format->value() == "json") {
+        JsonDocument json;
+        json["i2c_status"] = link_status;
+        for (const auto& field : fields) {
+            if (have_reading && std::isfinite(field.value)) {
+                json[field.key] = field.value;
+            } else {
+                json[field.key] = nullptr;
+            }
+        }
+        auto* response = request->beginResponseStream("application/json");
+        response->addHeader("Cache-Control", "no-store");
+        serializeJson(json, *response);
+        return request->send(response);
+    }
+
     String page = FPSTR(itho_html_header);
     const auto* command = request->getParam("command");
     if (command && command->value() == "ack") {
@@ -177,24 +213,12 @@ void http_page_itho(AsyncWebServerRequest* request) {
     }
 
     page += F("<dl><dt>I2C status</dt><dd>");
-    page += itho_link_status(status.result);
+    page += link_status;
     page += F("</dd></dl>");
     page += FPSTR(itho_html_status_table);
-    const String cells[] = {
-        itho_status_value(status.requestedFanPercent),
-        itho_status_value(status.supplyRpm),
-        itho_status_value(status.exhaustRpm),
-        itho_status_value(status.unitStatus),
-        itho_status_value(status.faultCode),
-        itho_status_value(status.bypassPosition),
-        itho_status_value(status.valvePosition),
-        status.mode >= 0 ? String(status.mode) : String("Unavailable"),
-        itho_status_value(status.supplyTempC, true),
-        itho_status_value(status.exhaustTempC, true),
-    };
-    for (const String& value : cells) {
+    for (const auto& field : fields) {
         page += F("<td>");
-        page += have_reading ? value : String("Unavailable");
+        page += have_reading ? itho_status_value(field.value, field.fixed_decimals) : String("Unavailable");
         page += F("</td>");
     }
     page += F("</tr></tbody></table></div>\n");
